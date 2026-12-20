@@ -1,0 +1,29 @@
+
+# Java compiled files
+*.class
+
+# NetBeans build folders
+/build/
+/dist/
+
+# NetBeans private settings
+/nbproject/private/
+
+# Personal chatbot data
+*.dat
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/

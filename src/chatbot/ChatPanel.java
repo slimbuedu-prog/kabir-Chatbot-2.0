@@ -1,110 +1,120 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-// ChatPanel.java - With Highly Visible Buttons
-// ChatPanel.java - With Perfectly Clear Button Text
-// ChatPanel.java - FIXED: Buttons with visible text
 package chatbot;
 
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
+import java.awt.geom.RoundRectangle2D;
 
 public class ChatPanel extends JPanel {
     private JTextPane chatArea;
     private JTextField inputField;
     private JButton sendButton;
-    private JButton clearButton;
-    private JButton historyButton;
     private JScrollPane scrollPane;
-    
+
     public ChatPanel() {
-        setLayout(new BorderLayout(0, 0));
-        setBackground(new Color(245, 245, 245));
-        
-        // Chat display area
+        setLayout(new BorderLayout());
+        setBackground(new Color(249, 250, 251));
+
         chatArea = new JTextPane();
         chatArea.setEditable(false);
-        chatArea.setBackground(Color.WHITE);
-        chatArea.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        
+        chatArea.setContentType("text/html");
+        chatArea.setBackground(new Color(249, 250, 251));
+        chatArea.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
+
         scrollPane = new JScrollPane(chatArea);
-        scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        scrollPane.getViewport().setBackground(Color.WHITE);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getViewport().setBackground(new Color(249, 250, 251));
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         add(scrollPane, BorderLayout.CENTER);
-        
-        // Input Panel
-        JPanel inputContainer = new JPanel(new BorderLayout(10, 10));
-        inputContainer.setBackground(Color.WHITE);
-        inputContainer.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(200, 200, 200)),
-            BorderFactory.createEmptyBorder(15, 15, 15, 15)
-        ));
-        
-        // Input field
+
+        JPanel bottomWrapper = new JPanel(new BorderLayout());
+        bottomWrapper.setBackground(new Color(249, 250, 251));
+        bottomWrapper.setBorder(BorderFactory.createEmptyBorder(8, 24, 16, 24));
+
+        RoundedPanel inputBar = new RoundedPanel(18, Color.WHITE, new Color(229, 231, 235));
+        inputBar.setLayout(new BorderLayout(8, 0));
+        inputBar.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 8));
+
         inputField = new JTextField();
         inputField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        inputField.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(33, 150, 243), 1),
-            BorderFactory.createEmptyBorder(12, 15, 12, 15)
-        ));
+        inputField.setForeground(new Color(107, 114, 128));
         inputField.setBackground(Color.WHITE);
-        inputField.setForeground(Color.BLACK);
-        
-        // Button Panel
-        JPanel buttonPanel = new JPanel(new GridLayout(1, 3, 15, 0));
-        buttonPanel.setBackground(Color.WHITE);
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
-        
-        // Create buttons with proper visibility
-        sendButton = createStyledButton("📤 SEND MESSAGE", new Color(33, 150, 243));
-        historyButton = createStyledButton("📜 VIEW HISTORY", new Color(156, 39, 176));
-        clearButton = createStyledButton("🗑️ CLEAR CHAT", new Color(244, 67, 54));
-        
-        buttonPanel.add(sendButton);
-        buttonPanel.add(historyButton);
-        buttonPanel.add(clearButton);
-        
-        // Wrapper
-        JPanel southWrapper = new JPanel(new BorderLayout(10, 10));
-        southWrapper.setBackground(Color.WHITE);
-        southWrapper.add(inputField, BorderLayout.CENTER);
-        southWrapper.add(buttonPanel, BorderLayout.SOUTH);
-        
-        inputContainer.add(southWrapper, BorderLayout.CENTER);
-        add(inputContainer, BorderLayout.SOUTH);
+        inputField.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
+        inputField.setOpaque(false);
+
+        sendButton = new RoundedButton("➤", new Color(243, 244, 246), new Color(107, 114, 128));
+        sendButton.setPreferredSize(new Dimension(38, 38));
+        sendButton.setToolTipText("Send message");
+
+        inputBar.add(inputField, BorderLayout.CENTER);
+        inputBar.add(sendButton, BorderLayout.EAST);
+
+        JLabel hintLabel = new JLabel("Press Enter to send", SwingConstants.CENTER);
+        hintLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        hintLabel.setForeground(new Color(156, 163, 175));
+        hintLabel.setBorder(BorderFactory.createEmptyBorder(8, 0, 0, 0));
+
+        bottomWrapper.add(inputBar, BorderLayout.CENTER);
+        bottomWrapper.add(hintLabel, BorderLayout.SOUTH);
+
+        add(bottomWrapper, BorderLayout.SOUTH);
     }
-    
-    private JButton createStyledButton(String text, Color bgColor) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        button.setForeground(Color.WHITE);
-        button.setBackground(bgColor);
-        button.setFocusPainted(false);
-        button.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(bgColor.darker(), 2),
-            BorderFactory.createEmptyBorder(10, 15, 10, 15)
-        ));
-        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        
-        // Hover effect
-        button.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                button.setBackground(bgColor.darker());
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                button.setBackground(bgColor);
-            }
-        });
-        
-        return button;
-    }
-    
+
     public JTextPane getChatArea() { return chatArea; }
     public JTextField getInputField() { return inputField; }
     public JButton getSendButton() { return sendButton; }
-    public JButton getClearButton() { return clearButton; }
-    public JButton getHistoryButton() { return historyButton; }
     public JScrollPane getScrollPane() { return scrollPane; }
+
+    private static class RoundedPanel extends JPanel {
+        private final int radius;
+        private final Color bg;
+        private final Color borderColor;
+
+        RoundedPanel(int radius, Color bg, Color borderColor) {
+            this.radius = radius;
+            this.bg = bg;
+            this.borderColor = borderColor;
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(bg);
+            g2.fill(new RoundRectangle2D.Float(0, 0, getWidth() - 1, getHeight() - 1, radius, radius));
+            g2.setColor(borderColor);
+            g2.draw(new RoundRectangle2D.Float(0, 0, getWidth() - 1, getHeight() - 1, radius, radius));
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    private static class RoundedButton extends JButton {
+        private final Color bg;
+        private final Color fg;
+
+        RoundedButton(String text, Color bg, Color fg) {
+            super(text);
+            this.bg = bg;
+            this.fg = fg;
+            setFont(new Font("Segoe UI", Font.BOLD, 14));
+            setForeground(fg);
+            setFocusPainted(false);
+            setBorderPainted(false);
+            setContentAreaFilled(false);
+            setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(getModel().isRollover() ? new Color(229, 231, 235) : bg);
+            g2.fillRoundRect(0, 0, getWidth(), getHeight(), 12, 12);
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
 }
