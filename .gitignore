@@ -1,4 +1,3 @@
-
 # Java compiled files
 *.class
 
@@ -12,12 +11,38 @@
 # Personal chatbot data
 *.dat
 
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
 # Logs
 *.log
 
 # Temporary files
 *.tmp
 *.bak
+
+# Java archives and packages
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
 
 # Operating system files
 .DS_Store
